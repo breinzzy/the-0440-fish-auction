@@ -31,27 +31,29 @@ export function paintFrame(c,g,now){
   for(let i=0;i<130;i++){ const x=(i*97)%W, y=(i*57)%90;
     c.fillStyle=`rgba(255,240,210,${0.25+((i*13)%10)/22})`; c.fillRect(x,y,2,2); }
   // title bar
-  text(c,TITLE,26,30,'700 30px Georgia,serif','#ffe9c4');
-  text(c,TAGLINE,27,55,'600 14.5px Georgia,serif',GOLD);
+  text(c,TITLE,18,22,'700 25px Georgia,serif','#ffe9c4');
+  text(c,TAGLINE,19,44,'600 13px Georgia,serif',GOLD);
   // auction clock, centre — the pressure you can feel
   const urgent=g.timeLeft<30&&g.mode==='play';
-  panel(c,520,10,240,56,urgent?'rgba(90,26,26,0.94)':'rgba(26,18,38,0.92)');
-  text(c,'AUCTION BELL 06:00',640,24,'700 11px Georgia,serif','#cbb8e8','center');
-  text(c,clockText(g.clock),640,47,'700 27px Georgia,serif',urgent?'#ffb0a0':'#ffe9c4','center');
+  panel(c,525,5,230,48,urgent?'rgba(90,26,26,0.94)':'rgba(26,18,38,0.92)');
+  text(c,'AUCTION BELL 06:00',640,16,'700 11px Georgia,serif','#cbb8e8','center');
+  text(c,clockText(g.clock),640,37,'700 23px Georgia,serif',urgent?'#ffb0a0':'#ffe9c4','center');
   // score block, right
-  text(c,`SCORE ${g.score.toLocaleString('en-US')}`,1254,24,'700 21px Georgia,serif','#ffe9c4','right');
+  text(c,`SCORE ${g.score.toLocaleString('en-US')}`,1262,18,'700 20px Georgia,serif','#ffe9c4','right');
   text(c,`COMBO ×${Math.max(1,g.combo)}   BEST ×${Math.max(1,g.bestCombo)}   STRIKES ${'✕'.repeat(g.strikes)}${'·'.repeat(Math.max(0,3-g.strikes))}`,
-    1254,50,'600 14px Georgia,serif',g.strikes?'#ffb0a0':'#cbb8e8','right');
+    1262,41,'600 13px Georgia,serif',g.strikes?'#ffb0a0':'#cbb8e8','right');
   // panel captions
   const sc=SCENES[g.scene];
-  text(c,`◀ THE HARBOUR AS IT IS — ${sc.place}`,PANEL.lx+6,PANEL.y-9,'700 13px Georgia,serif','#a8e6ff');
-  text(c,`THE FORGED LEDGER PHOTOGRAPH ▶`,PANEL.rx+PANEL.w-6,PANEL.y-9,'700 13px Georgia,serif','#ffb0a0','right');
 }
 
 export function paintBottom(c,g,now){
-  const sc=SCENES[g.scene], y=PANEL.y+PANEL.h+14;
+  const sc=SCENES[g.scene], y=PANEL.y+PANEL.h+10;
+  panel(c,PANEL.lx+10,PANEL.y+PANEL.h-36,292,26,'rgba(14,26,44,0.92)');
+  text(c,`◀ THE HARBOUR AS IT IS — ${sc.place}`,PANEL.lx+20,PANEL.y+PANEL.h-22,'700 12.5px Georgia,serif','#a8e6ff');
+  panel(c,PANEL.rx+PANEL.w-302,PANEL.y+PANEL.h-36,292,26,'rgba(52,20,24,0.92)');
+  text(c,`THE FORGED LEDGER PHOTOGRAPH ▶`,PANEL.rx+PANEL.w-20,PANEL.y+PANEL.h-22,'700 12.5px Georgia,serif','#ffb0a0','right');
   // witness card
-  panel(c,24,y,470,118);
+  panel(c,16,y,470,132);
   // portrait medallion: initial in a brass ring
   c.beginPath(); c.arc(66,y+42,27,0,7); c.fillStyle='#5a3a5e'; c.fill();
   c.strokeStyle=GOLD; c.lineWidth=3; c.stroke();
@@ -69,7 +71,7 @@ export function paintBottom(c,g,now){
   text(c,`LANDING ${g.scene+1} / 8`,470,y+98,'700 13px Georgia,serif',GOLD,'right');
   // remaining counter — big, centre
   const remain=g.built.diffs.filter(d=>!d.found).length;
-  panel(c,510,y,260,118,'rgba(38,24,52,0.95)');
+  panel(c,498,y,284,132,'rgba(38,24,52,0.95)');
   text(c,'DIFFERENCES REMAIN',640,y+22,'700 12px Georgia,serif','#cbb8e8','center');
   text(c,String(remain),640,y+62,'700 56px Georgia,serif',remain<=3?'#8affd1':'#ffe9c4','center');
   const kinds={}; for(const d of g.built.diffs) if(!d.found) kinds[d.kind]=(kinds[d.kind]||0)+1;
@@ -83,16 +85,16 @@ export function paintBottom(c,g,now){
   rr(c,530,y+108,220,5,3); c.fillStyle='rgba(255,255,255,0.15)'; c.fill();
   rr(c,530,y+108,220*frac,5,3); c.fillStyle=g.timeLeft<30?RED:GOLD; c.fill();
   // tool belt
-  panel(c,786,y,470,118);
-  text(c,'NET BELT — drafted tools',802,y+22,'700 13px Georgia,serif','#cbb8e8');
-  if(!g.tools.length) text(c,'Draft your first net after this landing.',802,y+52,'italic 15px Georgia,serif','#b8a8cc');
-  g.tools.forEach((id,i)=>{ const t=TOOLS.find(t=>t.id===id), x=802+i*112;
+  panel(c,794,y,470,132);
+  text(c,'NET BELT — drafted tools',810,y+22,'700 13px Georgia,serif','#cbb8e8');
+  if(!g.tools.length) text(c,'Draft your first net after this landing.',810,y+52,'italic 15px Georgia,serif','#b8a8cc');
+  g.tools.forEach((id,i)=>{ const t=TOOLS.find(t=>t.id===id), x=810+i*112;
     rr(c,x,y+38,104,52,9); c.fillStyle='rgba(255,205,140,0.12)'; c.fill();
     c.strokeStyle=GOLD; c.lineWidth=1.6; c.stroke();
     text(c,t.icon,x+52,y+56,'700 22px Georgia,serif','#ffe9c4','center');
     text(c,t.name,x+52,y+80,'700 10.5px Georgia,serif',PAPER,'center'); });
   text(c,'CLICK a difference in either picture · wrong −8s · H lens · F bell · G gull',
-    802,y+106,'600 12.5px Georgia,serif','#b8a8cc');
+    810,y+116,'600 12.5px Georgia,serif','#b8a8cc');
   if(g.message){ c.font='700 14.5px Georgia,serif'; const mw=c.measureText(g.message).width;
     panel(c,640-mw/2-16,PANEL.y+PANEL.h-36,mw+32,26,'rgba(20,34,30,0.94)');
     text(c,g.message,640,PANEL.y+PANEL.h-22,'700 14.5px Georgia,serif','#8affd1','center'); }

@@ -6,7 +6,7 @@
 import { SCENES, TOOLS, DIFFS_PER_SCENE, DIFF_KINDS } from './scenes.js';
 import { rng, PALETTES } from './paint.js';
 
-export const PANEL = { w:600, h:468, y:76, lx:24, rx:656 };
+export const PANEL = { w:612, h:496, y:58, lx:16, rx:652 };
 export const SCENE_SECONDS = [210,200,195,190,185,180,175,170];
 
 export function buildScene(index){
@@ -14,8 +14,8 @@ export function buildScene(index){
   const pal=PALETTES[index%PALETTES.length];
   const props=[];
   // depth rows: small & high at the back, large & low at the front
-  const rows=[{y:0.32,s:15,n:7},{y:0.46,s:19,n:7},{y:0.60,s:24,n:7},
-              {y:0.74,s:30,n:6},{y:0.88,s:37,n:6}];
+  const rows=[{y:0.30,s:16,n:8},{y:0.44,s:20,n:8},{y:0.58,s:26,n:7},
+              {y:0.72,s:32,n:7},{y:0.87,s:40,n:6}];
   let id=0;
   for(const row of rows){
     for(let i=0;i<row.n;i++){

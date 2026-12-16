@@ -57,9 +57,10 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 `main.ts` copies `game/` and `screenshots/` to the output directory and
 writes `dossier.json` with the vendored make.fun library. The four
-screenshots are real moments of play — the Auction Bell at landing 8
-(9 found, 6 remain), the Ice Dock (6 found, 9 remain), a net draft over the
-Net Loft, and the ledger debrief — rendered from `?shot=1..4`
+screenshots are all live gameplay — the Auction Bell at landing 8
+(9 found, 6 remain), the Ice Dock (6 found, 9 remain), the Net Loft
+(11 found, 4 remain) and the Dawn Market (8 found, 7 remain) — rendered
+from `?shot=1..4`
 (see `shots.json`).
 
 ## Layout

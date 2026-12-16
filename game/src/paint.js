@@ -93,6 +93,75 @@ export function paintBackdrop(c,sc,x,y,w,h,seed){
     c.beginPath(); c.moveTo(rx,ry); c.lineTo(rx+10+R()*36,ry); c.stroke(); }
   c.strokeStyle='rgba(15,10,18,0.35)'; c.lineWidth=2;
   for(let i=0;i<9;i++){ c.beginPath(); c.moveTo(x,gy+6+i*(h*0.28/8)); c.lineTo(x+w,gy+6+i*(h*0.28/8)); c.stroke(); }
+
+  // kind set-pieces: each landing reads as its own place at a glance
+  if(sc.kind==='hall'||sc.kind==='bell'){ // great auction bell + clock
+    const bx=x+w*0.5, by=y+158;
+    c.strokeStyle='rgba(20,14,24,0.85)'; c.lineWidth=5;
+    c.beginPath(); c.moveTo(bx-70,by-46); c.lineTo(bx+70,by-46); c.stroke();
+    c.beginPath(); c.moveTo(bx,by-46); c.lineTo(bx,by-26); c.stroke();
+    c.beginPath(); c.moveTo(bx-34,by+34); c.quadraticCurveTo(bx-30,by-24,bx,by-26);
+    c.quadraticCurveTo(bx+30,by-24,bx+34,by+34); c.closePath();
+    const bg2=c.createLinearGradient(bx-34,0,bx+34,0);
+    bg2.addColorStop(0,'#b8862e'); bg2.addColorStop(0.5,'#ffd98a'); bg2.addColorStop(1,'#9a6a24');
+    c.fillStyle=bg2; c.fill(); c.strokeStyle=INK; c.lineWidth=2.2; c.stroke();
+    ell(c,bx,by+40,9,9,'#7a5218');
+    glow(c,bx,by,86,'rgba(255,210,130,0.4)');
+    const cx2=x+w*0.13, cy2=y+92;
+    ell(c,cx2,cy2,30,30,'#f7ead2'); ell(c,cx2,cy2,25,25,'#fffaf0');
+    c.strokeStyle='#4a3428'; c.lineWidth=3; c.lineCap='round';
+    c.beginPath(); c.moveTo(cx2,cy2); c.lineTo(cx2,cy2-17);
+    c.moveTo(cx2,cy2); c.lineTo(cx2+12,cy2+6); c.stroke();
+  }
+  if(sc.kind==='cold'){ // frosty shelf racks with tagged crates
+    for(const fx of [0.06,0.78]){ const rx=x+w*fx;
+      c.fillStyle='rgba(16,34,48,0.75)'; c.fillRect(rx,y+h*0.2,w*0.17,h*0.52);
+      c.strokeStyle='rgba(168,230,255,0.5)'; c.lineWidth=2;
+      for(let i=0;i<4;i++){ const sy=y+h*0.2+i*h*0.13;
+        c.beginPath(); c.moveTo(rx,sy); c.lineTo(rx+w*0.17,sy); c.stroke();
+        for(let j=0;j<3;j++){ c.fillStyle=['#7fb8c9','#a8dcf2','#5e94ac'][(i+j)%3];
+          c.fillRect(rx+8+j*w*0.052,sy+8,w*0.042,h*0.085); } } }
+    for(let i=0;i<40;i++){ c.fillStyle=`rgba(220,245,255,${0.25+R()*0.5})`;
+      c.fillRect(x+R()*w,y+R()*h*0.7,2.4,2.4); }
+  }
+  if(sc.kind==='loft'){ // nets hung to dry across the loft
+    for(let i=0;i<3;i++){ const nx=x+w*(0.16+i*0.34), ny=y+h*0.3;
+      c.save(); c.beginPath(); c.ellipse(nx,ny,w*0.115,h*0.135,0,0,7); c.clip();
+      c.fillStyle='rgba(38,70,60,0.30)'; c.fillRect(nx-w*0.16,ny-h*0.18,w*0.32,h*0.36);
+      c.strokeStyle='rgba(255,207,135,0.45)'; c.lineWidth=1.6;
+      for(let k=-8;k<=8;k++){ c.beginPath(); c.moveTo(nx+k*16-h*0.17,ny-h*0.17);
+          c.lineTo(nx+k*16+h*0.17,ny+h*0.17); c.stroke();
+        c.beginPath(); c.moveTo(nx+k*16+h*0.17,ny-h*0.17);
+          c.lineTo(nx+k*16-h*0.17,ny+h*0.17); c.stroke(); }
+      c.restore();
+      c.strokeStyle='rgba(30,20,16,0.8)'; c.lineWidth=3;
+      c.beginPath(); c.moveTo(nx,ny-h*0.17); c.lineTo(nx,y+54); c.stroke(); }
+  }
+  if(sc.kind==='market'){ // striped stall awnings row
+    for(let i=0;i<4;i++){ const ax=x+18+i*(w-36)/4, aw=(w-36)/4-10, ay=y+h*0.24;
+      for(let j=0;j<6;j++){ poly(c,[[ax+j*aw/6,ay],[ax+(j+1)*aw/6,ay],
+        [ax+(j+1)*aw/6+6,ay+34],[ax+j*aw/6+6,ay+34]],j%2?'#f4f1de':PALETTES[1][i%5]); }
+      c.fillStyle='rgba(40,26,24,0.85)';
+      c.fillRect(ax+4,ay+34,7,h*0.3); c.fillRect(ax+aw-4,ay+34,7,h*0.3); }
+  }
+  if(sc.kind==='dock'){ // harbour crane lifting an ice block
+    const cx3=x+w*0.84, top=y+64;
+    c.strokeStyle='rgba(24,30,44,0.9)'; c.lineWidth=9; c.lineCap='round';
+    c.beginPath(); c.moveTo(cx3,y+h*0.72); c.lineTo(cx3,top);
+    c.lineTo(x+w*0.42,top+16); c.stroke();
+    c.lineWidth=3; c.beginPath(); c.moveTo(x+w*0.5,top+14);
+    c.lineTo(x+w*0.5,top+96); c.stroke();
+    poly(c,[[x+w*0.5-34,top+96],[x+w*0.5+34,top+96],[x+w*0.5+26,top+142],
+      [x+w*0.5-26,top+142]],'#cfeefb');
+    poly(c,[[x+w*0.5-34,top+96],[x+w*0.5,top+78],[x+w*0.5+34,top+96]],'#e6f7ff');
+  }
+  if(sc.kind==='harbor'||sc.kind==='pier'){ // big moored hull behind the jetty
+    const hx=x+w*0.3, hy=y+h*0.7;
+    poly(c,[[hx-w*0.3,hy],[hx+w*0.3,hy],[hx+w*0.22,hy+30],[hx-w*0.22,hy+30]],
+      'rgba(24,30,52,0.82)',false);
+    c.fillStyle='rgba(255,205,120,0.9)';
+    for(let i=0;i<7;i++) c.fillRect(hx-w*0.24+i*w*0.075,hy+9,7,7);
+  }
   // stall tables the props rest on (three depth shelves)
   for(const ty of [0.545,0.705,0.865]){
     const yy=y+h*ty;
