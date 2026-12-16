@@ -162,6 +162,17 @@ export function paintBackdrop(c,sc,x,y,w,h,seed){
     c.fillStyle='rgba(255,205,120,0.9)';
     for(let i=0;i<7;i++) c.fillRect(hx-w*0.24+i*w*0.075,hy+9,7,7);
   }
+
+  // foreground depth: dark plank strip + dawn light wash
+  const fg2=c.createLinearGradient(0,y+h*0.86,0,y+h);
+  fg2.addColorStop(0,'rgba(16,10,22,0)'); fg2.addColorStop(1,'rgba(16,10,22,0.55)');
+  c.fillStyle=fg2; c.fillRect(x,y+h*0.86,w,h*0.14);
+  c.strokeStyle='rgba(255,220,170,0.14)'; c.lineWidth=2;
+  for(let i=0;i<7;i++){ c.beginPath(); c.moveTo(x,y+h*(0.885+i*0.018));
+    c.lineTo(x+w,y+h*(0.885+i*0.018)); c.stroke(); }
+  const wash=c.createRadialGradient(x+w*0.72,y+h*0.18,10,x+w*0.72,y+h*0.18,w*0.75);
+  wash.addColorStop(0,'rgba(255,214,150,0.30)'); wash.addColorStop(1,'rgba(255,214,150,0)');
+  c.fillStyle=wash; c.fillRect(x,y,w,h);
   // stall tables the props rest on (three depth shelves)
   for(const ty of [0.545,0.705,0.865]){
     const yy=y+h*ty;

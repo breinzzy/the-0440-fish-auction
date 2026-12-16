@@ -7,27 +7,27 @@ import { TOOLS } from './scenes.js';
 
 export function applyShot(g, n){
   const setups={
-    1:{ scene:11, found:12,  score:18450, combo:6, strikes:1, timeLeft:74,
-        tools:['lens','bell','ribbon'], ledgerFill:11 },
-    2:{ scene:2, found:8,  score:4320,  combo:4, strikes:0, timeLeft:131,
+    1:{ scene:9, found:7,  score:18450, combo:6, strikes:1, timeLeft:74,
+        tools:['lens','bell','ribbon'], ledgerFill:8 },
+    2:{ scene:2, found:5,  score:4320,  combo:4, strikes:0, timeLeft:131,
         tools:['lens'], ledgerFill:2 },
-    3:{ scene:4, found:14, score:9870,  combo:8, strikes:1, timeLeft:64,
+    3:{ scene:4, found:8, score:9870,  combo:8, strikes:1, timeLeft:64,
         tools:['lens','chalk','ribbon'], ledgerFill:4 },
-    4:{ scene:9, found:10,  score:12480, combo:5, strikes:0, timeLeft:92,
-        tools:['lens','bell','chalk'], ledgerFill:9 },
+    4:{ scene:8, found:6,  score:12480, combo:5, strikes:0, timeLeft:92,
+        tools:['lens','bell','chalk'], ledgerFill:8 },
   };
   const s=setups[n]||setups[1];
   g.scene=s.scene; g.built=buildScene(s.scene);
   g.built.diffs.forEach((d,i)=>{ d.found=i<s.found; });
-  g.found=s.found; g.totalFound=s.ledgerFill*20-(20-s.found);
+  g.found=s.found; g.totalFound=s.ledgerFill*12-(12-s.found);
   g.score=s.score; g.combo=s.combo; g.bestCombo=Math.max(s.combo,7);
   g.strikes=s.strikes; g.timeLeft=s.timeLeft;
-  g.clock=280+s.scene*7+(240-s.timeLeft)/60;
+  g.clock=280+s.scene*8+(240-s.timeLeft)/60;
   g.tools=s.tools.slice(); g.mode='play';
   g.ledger=Array.from({length:s.ledgerFill},(_,i)=>(
-    { found:20, seconds:96+i*14, score:2100+i*340 }));
+    { found:12, seconds:96+i*14, score:2100+i*340 }));
   // every screenshot is live gameplay: twin pictures, markers, counter
-  g.message=s.found<20?`“${['repainted','vanished','extra stripe','turned around'][s.found%4]}” — chalked. ${20-s.found} to go.`:'';
+  g.message=s.found<12?`“${['repainted','vanished','extra stripe','turned around'][s.found%4]}” — chalked. ${12-s.found} to go.`:'';
   return g;
 }
 export { TOOLS, SCENE_SECONDS };

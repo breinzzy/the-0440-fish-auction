@@ -53,39 +53,39 @@ export function paintBottom(c,g,now){
   panel(c,PANEL.rx+PANEL.w-302,PANEL.y+PANEL.h-36,292,26,'rgba(52,20,24,0.92)');
   text(c,`THE FORGED LEDGER PHOTOGRAPH ▶`,PANEL.rx+PANEL.w-20,PANEL.y+PANEL.h-22,'700 12.5px Georgia,serif','#ffb0a0','right');
   // witness card
-  panel(c,16,y,470,112);
+  panel(c,16,y,470,106);
   // portrait medallion: initial in a brass ring
   c.beginPath(); c.arc(66,y+42,27,0,7); c.fillStyle='#5a3a5e'; c.fill();
   c.strokeStyle=GOLD; c.lineWidth=3; c.stroke();
   text(c,sc.witness.replace(/^(Pak|Bu|Mbah) /,'')[0],66,y+44,'700 30px Georgia,serif','#ffe9c4','center');
   text(c,`${sc.witness} — ${sc.role}`,104,y+26,'700 16.5px Georgia,serif','#ffe9c4');
   wrap(c,sc.clue,104,y+52,374,19,'italic 14.5px Georgia,serif','#e8dcc4');
-  // campaign route: 12 landings
-  for(let i=0;i<12;i++){ const x=40+i*27, yy=y+92;
+  // campaign route: 10 landings
+  for(let i=0;i<10;i++){ const x=44+i*31, yy=y+88;
     c.beginPath(); c.arc(x,yy,10.5,0,7);
     c.fillStyle=i<g.scene?TEAL:i===g.scene?GOLD:'rgba(255,255,255,0.14)'; c.fill();
     c.strokeStyle='rgba(255,205,140,0.6)'; c.lineWidth=1.6; c.stroke();
     text(c,String(i+1),x,yy+1,'700 10.5px Georgia,serif',i<=g.scene?INK:PAPER,'center');
-    if(i<11){ c.strokeStyle='rgba(255,205,140,0.4)'; c.lineWidth=2;
-      c.beginPath(); c.moveTo(x+11,yy); c.lineTo(x+16,yy); c.stroke(); } }
-  text(c,`LANDING ${g.scene+1} / 12`,468,y+90,'700 13px Georgia,serif',GOLD,'right');
+    if(i<9){ c.strokeStyle='rgba(255,205,140,0.4)'; c.lineWidth=2;
+      c.beginPath(); c.moveTo(x+11,yy); c.lineTo(x+20,yy); c.stroke(); } }
+  text(c,`LANDING ${g.scene+1} / 10`,468,y+88,'700 13px Georgia,serif',GOLD,'right');
   // remaining counter — big, centre
   const remain=g.built.diffs.filter(d=>!d.found).length;
-  panel(c,498,y,284,112,'rgba(38,24,52,0.95)');
+  panel(c,498,y,284,106,'rgba(38,24,52,0.95)');
   text(c,'DIFFERENCES REMAIN',640,y+22,'700 12px Georgia,serif','#cbb8e8','center');
   text(c,String(remain),640,y+62,'700 56px Georgia,serif',remain<=3?'#8affd1':'#ffe9c4','center');
   const kinds={}; for(const d of g.built.diffs) if(!d.found) kinds[d.kind]=(kinds[d.kind]||0)+1;
   const tell=Object.entries(kinds).map(([k,v])=>`${v} ${k}`).join(' · ')||'ledger proven';
   text(c,tell,640,y+92,'600 11.5px Georgia,serif','#ffd166','center');
-  for(let i=0;i<20;i++){ const x=542+i*10.4;
-    c.beginPath(); c.arc(x,y+101,3.6,0,7);
+  for(let i=0;i<12;i++){ const x=556+i*15;
+    c.beginPath(); c.arc(x,y+97,4.4,0,7);
     c.fillStyle=i<g.found?TEAL:'rgba(255,255,255,0.18)'; c.fill(); }
   // time bar for this landing
   const frac=Math.max(0,Math.min(1,g.timeLeft/210));
-  rr(c,530,y+107,220,4,2); c.fillStyle='rgba(255,255,255,0.15)'; c.fill();
-  rr(c,530,y+107,220*frac,4,2); c.fillStyle=g.timeLeft<30?RED:GOLD; c.fill();
+  rr(c,530,y+103,220,3,2); c.fillStyle='rgba(255,255,255,0.15)'; c.fill();
+  rr(c,530,y+103,220*frac,3,2); c.fillStyle=g.timeLeft<30?RED:GOLD; c.fill();
   // tool belt
-  panel(c,794,y,470,112);
+  panel(c,794,y,470,106);
   text(c,'NET BELT — drafted tools',810,y+22,'700 13px Georgia,serif','#cbb8e8');
   if(!g.tools.length) text(c,'Draft your first net after this landing.',810,y+52,'italic 15px Georgia,serif','#b8a8cc');
   g.tools.forEach((id,i)=>{ const t=TOOLS.find(t=>t.id===id), x=810+i*112;
@@ -94,7 +94,7 @@ export function paintBottom(c,g,now){
     text(c,t.icon,x+52,y+51,'700 22px Georgia,serif','#ffe9c4','center');
     text(c,t.name,x+52,y+71,'700 10.5px Georgia,serif',PAPER,'center'); });
   text(c,'CLICK a difference in either picture · wrong −8s · H lens · F bell · G gull',
-    810,y+97,'600 12px Georgia,serif','#b8a8cc');
+    810,y+94,'600 12px Georgia,serif','#b8a8cc');
   if(g.message){ c.font='700 14.5px Georgia,serif'; const mw=c.measureText(g.message).width;
     panel(c,640-mw/2-16,PANEL.y+PANEL.h-36,mw+32,26,'rgba(20,34,30,0.94)');
     text(c,g.message,640,PANEL.y+PANEL.h-22,'700 14.5px Georgia,serif','#8affd1','center'); }
@@ -162,7 +162,7 @@ export function paintTitle(c,g,now){
   text(c,'⚓',640,182,'44px Georgia,serif',GOLD,'center');
   text(c,TITLE,640,232,'700 42px Georgia,serif','#ffe9c4','center');
   text(c,TAGLINE,640,268,'600 16px Georgia,serif',GOLD,'center');
-  wrap(c,'Inspector Sari has 80 minutes before the auction bell. Someone forged the catch ledger — its photograph of Muara Baru harbour differs from the real harbour in 240 places. Walk 12 landings, click every difference in either picture, draft a net between landings, and prove the forgery before 06:00.',
+  wrap(c,'Inspector Sari has 80 minutes before the auction bell. Someone forged the catch ledger — its photograph of Muara Baru harbour differs from the real harbour in 120 places. Walk 10 landings, click every difference in either picture, draft a net between landings, and prove the forgery before 06:00.',
     360,312,560,24,'16.5px Georgia,serif','#e8dcc4');
   const pulse=0.75+Math.sin(now/380)*0.25;
   c.save(); c.globalAlpha=pulse;
@@ -189,7 +189,7 @@ export function paintDebrief(c,g){
       c.strokeStyle=TEAL; c.lineWidth=2.4; rr(c,-44,-14,88,28,5); c.stroke();
       text(c,'PROVEN',0,1,'700 14px Georgia,serif',TEAL,'center'); c.restore(); }
   });
-  text(c,`TOTAL ${g.totalFound}/240 differences · SCORE ${g.score.toLocaleString('en-US')} · BEST COMBO ×${Math.max(1,g.bestCombo)}`,
+  text(c,`TOTAL ${g.totalFound}/120 differences · SCORE ${g.score.toLocaleString('en-US')} · BEST COMBO ×${Math.max(1,g.bestCombo)}`,
     640,584,'700 19px Georgia,serif','#ffe9c4','center');
   text(c,'ENTER — walk the harbour again',640,612,'600 14px Georgia,serif','#cbb8e8','center');
 }

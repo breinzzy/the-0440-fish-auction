@@ -1,5 +1,5 @@
 // main.js — THE 04:40 FISH AUCTION game loop.
-// 12 landings, 240 differences, 3 nets to draft, 1 forged ledger.
+// 10 landings, 120 differences, 3 nets to draft, 1 forged ledger.
 // Click a difference in either twin picture before the 06:00 bell.
 
 import { SCENES, DIFF_LABEL } from './scenes.js';
@@ -69,7 +69,7 @@ function clickAt({x,y}){
 }
 
 function clearScene(){
-  g.ledger[g.scene]={ found:20, seconds:Math.round(sceneElapsed), score:sceneScore };
+  g.ledger[g.scene]={ found:12, seconds:Math.round(sceneElapsed), score:sceneScore };
   const bonus=Math.round(g.timeLeft)*5; g.score+=bonus;
   if(g.scene>=7){ g.mode='debrief'; g.won=true; sfxBell(); return; }
   if(g.tools.length<3 && g.scene%3===2){ g.draft=draftOffer(g.scene,g.tools); g.mode='draft'; sfxDraft(); }
@@ -120,7 +120,7 @@ function update(dt,now){
   if(g.mode!=='play'||g.paused||shotParam) return;
   sceneElapsed+=dt;
   if(now>g.freezeUntil){ g.timeLeft-=dt; g.clock+=dt/60* (80/ (SCENE_SECONDS.reduce((a,b)=>a+b,0)/60)) /60*60/60; }
-  g.clock=Math.min(360, 280 + g.scene*7 + sceneElapsed/18);
+  g.clock=Math.min(360, 280 + g.scene*8 + sceneElapsed/18);
   if(g.timeLeft<=0) failScene('Time — the landing moves on without you.');
 }
 
@@ -156,7 +156,7 @@ function render(now){
     c.fillText('PAUSED — the harbour holds its breath',W/2,H/2); }
   const status=document.getElementById('status');
   if(status) status.textContent=
-    `${sc.name}: ${g.found} of 20 differences found, ${20-g.found} remain. Score ${g.score}.`;
+    `${sc.name}: ${g.found} of 12 differences found, ${12-g.found} remain. Score ${g.score}.`;
 }
 
 function frame(now){

@@ -1,11 +1,11 @@
-// scenes.js — the twelve landings of the 04:40 fish auction campaign.
+// scenes.js — the ten landings of the 04:40 fish auction campaign.
 // Inspector Sari walks Muara Baru harbour before the 06:00 auction bell,
 // comparing the harbour as it is (left) against the forged ledger's
-// photograph of it (right). 12 landings x 20 differences = 240 to find.
+// photograph of it (right). 10 landings x 12 differences = 120 to find.
 
 export const TITLE = 'THE 04:40 FISH AUCTION';
-export const TAGLINE = '12 landings · 240 differences · 3 nets to draft · 1 forged ledger';
-export const DIFFS_PER_SCENE = 20;
+export const TAGLINE = '10 landings · 120 differences · 3 nets to draft · 1 forged ledger';
+export const DIFFS_PER_SCENE = 12;
 
 export const SCENES = [
   { id:'jetty', name:'1 · BLUE JETTY', place:'Muara Baru, 04:40', kind:'harbor',
@@ -43,27 +43,17 @@ export const SCENES = [
     sign:'MERCUSUAR · 1879', witness:'Pak Wiryo', role:'lighthouse keeper',
     clue:'“The lamp turned all night, inspector. If the ledger shows it dark, the ledger is the liar.”',
     props:['boat','buoy','lantern','person','gull','rope','barrel','flag','crate','lamp','bucket','net'] },
-  { id:'salt', name:'8 · SALT WAREHOUSE', place:'Gudang Garam, 05:05', kind:'cold',
-    sky:['#1c2438','#3a4a6e','#8aa8c8'], sea:'#24344e', ground:'#4e4638', accent:'#f0ead8',
-    sign:'GUDANG GARAM', witness:'Pak Haji', role:'salt keeper',
-    clue:'“Salt keeps everything honest, Inspector. Everything except that photograph.”',
-    props:['sack','barrel','crate','scale','lamp','sign','bucket','rope','chair','person','ice','lantern'] },
-  { id:'ferry', name:'9 · FERRY STEPS', place:'Dermaga Feri, 05:18', kind:'pier',
+  { id:'ferry', name:'8 · FERRY STEPS', place:'Dermaga Feri, 05:18', kind:'pier',
     sky:['#10283e','#2a5a7a','#f2b880'], sea:'#1d4258', ground:'#4a3e34', accent:'#7fe0d0',
     sign:'FERI PERTAMA 05:30', witness:'Nia', role:'ferry conductor',
     clue:'“First ferry leaves at half past. Whatever the ledger hid, it hid it before then.”',
     props:['boat','buoy','person','flag','lantern','crate','gull','rope','sign','bucket','umbrella','barrel'] },
-  { id:'smoke', name:'10 · SMOKEHOUSE ROW', place:'Pengasapan Ikan, 05:31', kind:'market',
+  { id:'smoke', name:'9 · SMOKEHOUSE ROW', place:'Pengasapan Ikan, 05:31', kind:'market',
     sky:['#2e1a2e','#7a3a3a','#f0a868'], sea:'#4a2a30', ground:'#5e4034', accent:'#ffb37a',
     sign:'IKAN ASAP · SEJAK 1962', witness:'Om Bram', role:'smokehouse master',
     clue:'“Smoke never lies about what burned. Photographs, apparently, do.”',
     props:['fish','crate','barrel','umbrella','person','sign','bucket','lantern','sack','chair','fishice','scale'] },
-  { id:'office', name:'11 · HARBOUR OFFICE', place:'Kantor Syahbandar, 05:47', kind:'hall',
-    sky:['#1a2440','#44548a','#c8a878'], sea:'#2c3860', ground:'#554636', accent:'#a8c4ff',
-    sign:'KANTOR SYAHBANDAR', witness:'Bu Ratna', role:'harbour master',
-    clue:'“Every landing tonight is stamped in my book. Compare it with your photograph, Inspector.”',
-    props:['sign','person','chair','lamp','crate','scale','flag','sack','bucket','rope','lantern','crate'] },
-  { id:'bell', name:'12 · THE AUCTION BELL', place:'Balai Lelang, 05:58', kind:'bell',
+  { id:'bell', name:'10 · THE AUCTION BELL', place:'Balai Lelang, 05:58', kind:'bell',
     sky:['#40264a','#a85a4e','#ffd98a'], sea:'#5e3a4a', ground:'#6e4a38', accent:'#ffe9a8',
     sign:'LELANG DIMULAI · 06:00', witness:'Lala', role:'ledger clerk — and prime suspect',
     clue:'“Two minutes to the bell, Sari. Prove the page is forged, or my ledger sells a harbour that never was.”',
