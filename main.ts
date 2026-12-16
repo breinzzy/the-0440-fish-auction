@@ -1,5 +1,5 @@
 // THE 04:40 FISH AUCTION — make.fun entry program (Node 22, standard library only).
-// 8 landings, 120 differences, 4 nets to draft, 1 forged ledger: inspector Sari
+// 12 landings, 240 differences, 3 nets to draft, 1 forged ledger: inspector Sari
 // compares Muara Baru harbour (left) against the forged ledger photograph
 // (right) before the 06:00 auction bell. The game is this directory's game/
 // folder: plain static files a desktop browser loads offline. This program

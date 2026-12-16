@@ -4,18 +4,18 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/breinzzy/the-0440-fish-auction/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/breinzzy/the-0440-fish-auction/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
-**THE 04:40 FISH AUCTION — 8 landings, 120 differences, 4 nets to draft,
+**THE 04:40 FISH AUCTION — 12 landings, 240 differences, 3 nets to draft,
 1 forged ledger.**
 
 Inspector Sari has 80 minutes before the 06:00 auction bell at Muara Baru
 harbour. Someone forged the catch ledger, and its photograph of the harbour
-differs from the real harbour in exactly 120 places. Walk eight landings —
+differs from the real harbour in exactly 240 places. Walk twelve landings —
 Blue Jetty, Auction Hall, Ice Dock, Cold Store, Net Loft, Dawn Market,
 Lighthouse Pier and the Auction Bell itself — and click every difference in
 either twin picture: the harbour as it is (left) against the forged ledger
 photograph (right).
 
-- **A campaign, not a loop:** 8 landings × 15 differences = 120, each landing
+- **A campaign, not a loop:** 12 landings × 20 differences = 240, each landing
   with a named witness and a clue (Kapten Yusuf, Pak Bimo the auctioneer,
   Bu Tini the ice seller, Dedi, Mbah Gondo, Rina, Pak Wiryo, and Lala the
   ledger clerk — prime suspect), a route map, and a clock that walks
@@ -58,14 +58,14 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 `main.ts` copies `game/` and `screenshots/` to the output directory and
 writes `dossier.json` with the vendored make.fun library. The four
 screenshots are all live gameplay — the Auction Bell at landing 8
-(9 found, 6 remain), the Ice Dock (6 found, 9 remain), the Net Loft
-(11 found, 4 remain) and the Dawn Market (8 found, 7 remain) — rendered
+(12 found, 8 remain), the Ice Dock (8 found, 12 remain), the Net Loft
+(14 found, 6 remain) and the Dawn Market (8 found, 7 remain) — rendered
 from `?shot=1..4`
 (see `shots.json`).
 
 ## Layout
 
-- `game/src/scenes.js` — the 8 landings, witnesses, clues, draft pool, tell kinds
+- `game/src/scenes.js` — the 12 landings, witnesses, clues, draft pool, tell kinds
 - `game/src/paint.js` — dawn backdrops and the twenty prop painters
 - `game/src/state.js` — seeded scene builder (15 spread differences a landing), campaign state
 - `game/src/hud.js` — title bar, auction clock, witness card, counter, net belt, draft, debrief
